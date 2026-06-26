@@ -117,8 +117,9 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 
 ## State inventory
 
+<p align="center">
 <img width="420" height="300" alt="Settings view: location, units, and notifications grouped, with segmented controls for unit choices and toggles for on/off preferences." src="https://github.com/user-attachments/assets/d7b00127-6f1c-4623-9f47-7c23d6a93916" />
-
+</p>
 
 The principles above are demonstrated across a deliberately complete set of states, so the design covers the happy path, the agentic edge cases, and the system failure modes:
 
