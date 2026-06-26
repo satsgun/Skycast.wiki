@@ -11,7 +11,7 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 ## 1. Lead with the answer, not the data
 
 <p align="center">
-<img width="1360" height="853" alt="Primary query response: the agent answers "Likely yes" before showing the forecast card and hourly strip, with the 6 PM rain hour highlighted." src="https://github.com/user-attachments/assets/3f27717f-a5d9-4e04-99d6-3cbe7ac73ad7"/>
+<img width="420" height="300" alt="Primary query response: the agent answers "Likely yes" before showing the forecast card and hourly strip, with the 6 PM rain hour highlighted." src="https://github.com/user-attachments/assets/3f27717f-a5d9-4e04-99d6-3cbe7ac73ad7"/>
 </p>
 
 **Principle.** The agent responds to the *question that was asked*, not the question "what is the weather." It surfaces a decision or conclusion first, then shows the supporting forecast underneath.
@@ -29,7 +29,10 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 
 ## 2. Tie the visual to the question
 
-![Multi-day forecast: the agent leads with the Sunday-showers exception and highlights only the Sunday card in the daily strip.](https://github.com/user-attachments/assets/a74c4b30-6af7-486d-bb2f-8d875aecfed6)
+<p align="center">
+<img width="420" height="300" alt="Multi-day forecast: the agent leads with the Sunday-showers exception and highlights only the Sunday card in the daily strip." src="https://github.com/user-attachments/assets/a74c4b30-6af7-486d-bb2f-8d875aecfed6"/>
+</p>
+
 
 **Principle.** When the answer is about a specific moment in time, that moment is visually pulled out of the surrounding timeline.
 
@@ -44,7 +47,9 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 
 ## 3. Make tool calls legible
 
-![Thinking state: completed steps show checkmarks, the active getForecast() call is highlighted and named, and the final step is dimmed.](https://github.com/user-attachments/assets/f86c9acf-8f8a-4b12-b624-9aee9b6808fa)
+<p align="center">
+<img width="420" height="300" alt="Thinking state: completed steps show checkmarks, the active getForecast() call is highlighted and named, and the final step is dimmed." src="https://github.com/user-attachments/assets/f86c9acf-8f8a-4b12-b624-9aee9b6808fa"/>
+</p>
 
 **Principle.** While the agent fetches live data, it shows its work: which steps are done, which tool is running right now, and what comes next.
 
@@ -61,7 +66,9 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 
 ## 4. Never dead-end on an error
 
-<img alt="Two error states: a user-correctable location-not-found error with suggestion chips, and a system service-offline error with retry and cached fallback." src="https://github.com/user-attachments/assets/c95ac85c-1431-4ba2-a324-f89706ef836e" />
+<p align="center">
+<img width="420" height="300" alt="Two error states: a user-correctable location-not-found error with suggestion chips, and a system service-offline error with retry and cached fallback." src="https://github.com/user-attachments/assets/c95ac85c-1431-4ba2-a324-f89706ef836e"/>
+</p>
 
 
 **Principle.** Every failure state offers a next action. The app distinguishes errors the user can fix from errors the system must own, and responds differently to each.
@@ -77,8 +84,9 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 
 ## 5. Always offer a continuation path
 
+<p align="center">
 <img width="420" height="300" alt="Empty / first-load state: current conditions shown immediately, with four starter-question chips that teach the agent's range." src="https://github.com/user-attachments/assets/e082e2eb-5660-4f90-af54-3ba4dda22587" />
-
+</p>
 
 **Principle.** Every response ends with a way to keep the conversation going — suggested follow-ups, an open input, or both.
 
@@ -93,8 +101,9 @@ The premise: a weather app stops being a dashboard and becomes an agent. That sh
 
 ## 6. Ask before guessing — but make asking cheap
 
+<p align="center">
 <img width="425" height="300" alt="Location clarification: the agent lists three Springfields with disambiguating state and population context, each resolvable in one tap." src="https://github.com/user-attachments/assets/40f6e145-8d86-4070-adb1-8c9c5e00c6a3" />
-
+</p>
 
 **Principle.** When a query is genuinely ambiguous, the agent asks a clarifying question rather than silently picking. But the clarification is designed to be resolved in a single tap.
 
