@@ -1,6 +1,6 @@
 # Skycast — Functional Details (v1)
 
-Functional specification for Skycast, a web-based agentic weather app. The input is a natural-language question; the output is an agent-reasoned answer backed by glanceable forecast data. This document derives the functional behavior from the UX design captured in `skycast-ux-design-principles.md`.
+Functional specification for Skycast, a web-based agentic weather app. The input is a natural-language question; the output is an agent-reasoned answer backed by glanceable forecast data. This document derives the functional behavior from the UX design captured in [skycast ux design](https://github.com/satsgun/Skycast/wiki/UX-Design).
 
 Scope decisions for v1 are recorded inline; deferred capabilities are listed in the roadmap at the end.
 
