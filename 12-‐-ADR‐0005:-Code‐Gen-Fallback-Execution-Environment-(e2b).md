@@ -3,13 +3,13 @@
 - **Status:** Accepted (roadmap; not implemented in v1)
 - **Date:** 2026-06-28
 - **Deciders:** Skycast architecture
-- **Related:** ADR-0002 (provider interface), ADR-0004 (hosting), `skycast-roadmap.md` (agent layer), `skycast-implementation-notes.md` (Part 1, locked decisions)
+- **Related:** [ADR-0002 (provider interface)](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface), [ADR-0004 (hosting)](https://github.com/satsgun/Skycast/wiki/11-%E2%80%90-ADR%E2%80%900004:-Frontend-Backend-Split,-Stack,-and-Hosting), [skycast roadmap (agent layer)](https://github.com/satsgun/Skycast/wiki/07-%E2%80%90-Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)#agent-layer), [skycast implementation notes (locked decisions)](https://github.com/satsgun/Skycast/wiki/06-%E2%80%90-SkyCast-%E2%80%94-Implementation-Notes#locked-decisions-feeding-the-adrs)
 
 ---
 
 ## Context
 
-The tool strategy (ADR-0002) is *several thin generic tools* with a **code-gen fallback**: when the predefined tools can't express a query (e.g. "how many hours next week is it above 35°C with wind under 10 km/h"), the LLM writes Python that operates over the provider-agnostic interface to compute the answer. This ADR decides **where that generated code runs**.
+The tool strategy [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface) is *several thin generic tools* with a **code-gen fallback**: when the predefined tools can't express a query (e.g. "how many hours next week is it above 35°C with wind under 10 km/h"), the LLM writes Python that operates over the provider-agnostic interface to compute the answer. This ADR decides **where that generated code runs**.
 
 Running model-written code is a security decision, not a convenience one. The code is untrusted by construction — it is generated per query and not reviewed by a human before execution.
 
@@ -27,7 +27,7 @@ Running model-written code is a security decision, not a convenience one. The co
 
 **Adopt Option C: execute code-gen fallback code in an isolated [e2b](https://e2b.dev/) sandbox**, separate from the application runtime. Recorded now; **not implemented in v1**.
 
-Generated code targets the **provider-agnostic interface** (ADR-0002), operating over normalized `Forecast` objects — not raw Open-Meteo URLs — so the escape hatch stays provider-agnostic and schema-consistent.
+Generated code targets the **provider-agnostic interface** [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface), operating over normalized `Forecast` objects — not raw Open-Meteo URLs — so the escape hatch stays provider-agnostic and schema-consistent.
 
 ## Rationale
 
@@ -41,7 +41,7 @@ Generated code targets the **provider-agnostic interface** (ADR-0002), operating
 ### Positive
 - Untrusted code execution is isolated from the application by construction.
 - Minimal operational burden compared with self-hosted sandboxing.
-- The fallback remains provider-agnostic, consistent with ADR-0002.
+- The fallback remains provider-agnostic, consistent with [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface).
 
 ### Negative / costs
 - An external dependency (e2b) and its own latency, cost, and failure modes added to the request path when the fallback triggers.
@@ -55,4 +55,4 @@ Generated code targets the **provider-agnostic interface** (ADR-0002), operating
 
 ## Notes
 
-This ADR sits on top of ADR-0002 (the interface the generated code targets) and alongside ADR-0004 (the application's own hosting). It is the recorded answer to the "where does untrusted generated code execute" question raised during implementation review, and replaces the earlier placeholder of a deployment-only ADR.
+This ADR sits on top of [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface) (the interface the generated code targets) and alongside [ADR-0004](https://github.com/satsgun/Skycast/wiki/11-%E2%80%90-ADR%E2%80%900004:-Frontend-Backend-Split,-Stack,-and-Hosting) (the application's own hosting). It is the recorded answer to the "where does untrusted generated code execute" question raised during implementation review, and replaces the earlier placeholder of a deployment-only ADR.
