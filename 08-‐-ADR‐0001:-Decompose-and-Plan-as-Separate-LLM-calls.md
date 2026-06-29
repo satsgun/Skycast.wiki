@@ -8,7 +8,7 @@
  
 ## Context
  
-The Skycast agent pipeline has three stages: **decompose** the natural-language query into a provider-neutral data-needs spec (§2), **plan** that spec into an ordered set of tool calls (§3), and **execute** the plan (§3a). The conceptual separation of decompose and plan is settled. What this ADR decides is the *implementation*: are decompose and plan two distinct LLM calls, or one fused call that emits a tool plan directly from the raw query?
+The Skycast agent pipeline has three stages: **decompose** the natural-language query into a provider-neutral data-needs spec [(§2)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#2-query-understanding--stage-1-decomposition), **plan** that spec into an ordered set of tool calls [(§3)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#3-tool-planning--stage-2-plan), and **execute** the plan [(§3a)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#3a-execution--stage-3-execute). The conceptual separation of decompose and plan is settled. What this ADR decides is the *implementation*: are decompose and plan two distinct LLM calls, or one fused call that emits a tool plan directly from the raw query?
  
 This was deliberately left open in the functional spec because there is a real tradeoff:
  
@@ -42,5 +42,5 @@ The separation is justified not by tidiness but by three concrete capabilities �
 - The two stages may later be selectively fused for query classes where the cost matters and none of the three justifying capabilities apply — but the default is separation, and any such fusion would be a deliberate, measured exception rather than the architecture.
 ## Notes
  
-This ADR interacts with the roadmap's model-routing item (which it enables) and with ADR-0002's provider interface (provider selection reads the decomposition output). It does not constrain the transport (ADR-0003) or deployment (ADR-0004/0005).
+This ADR interacts with the [roadmap's model-routing item](https://github.com/satsgun/Skycast/wiki/07-%E2%80%90-Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)#agent-layer) (which it enables) and with [ADR-0002's provider interface](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface) (provider selection reads the decomposition output). It does not constrain the transport [(ADR-0003)](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication) or deployment ([ADR-0004](https://github.com/satsgun/Skycast/wiki/11-%E2%80%90-ADR%E2%80%900004:-Frontend-Backend-Split,-Stack,-and-Hosting)/[0005](https://github.com/satsgun/Skycast/wiki/12-%E2%80%90-ADR%E2%80%900005:-Code%E2%80%90Gen-Fallback-Execution-Environment-(e2b))).
  
