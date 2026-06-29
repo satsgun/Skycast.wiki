@@ -79,10 +79,7 @@ The app implements these distinct UI states: empty/first-load, thinking/tool-cal
 
 ## Deferred to later versions (roadmap)
 
-- Browser geolocation ("use my current location") with permission and denied-permission states.
-- Notifications — rain alerts and a daily morning summary (requires web-push infrastructure).
-- Multi-provider failover behind the forecast-tool abstraction.
-- Configurable session-persistence window, if 30 minutes proves too short or long in use.
+- [Roadmap](https://github.com/satsgun/Skycast/wiki/Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)) — Capabilities deferred beyond v1
 
 ---
 
