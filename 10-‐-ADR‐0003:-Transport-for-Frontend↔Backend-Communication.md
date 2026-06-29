@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-06-28
 - **Deciders:** Skycast architecture
-- **Related:** `skycast-functional-details.md` (§3a execution, §9 state inventory), `skycast-implementation-notes.md` (Part 3)
+- **Related:** skycast functional details ([§3a execution](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#3a-execution--stage-3-execute), [§9 state inventory](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#9-state-inventory-v1)), [skycast implementation notes](https://github.com/satsgun/Skycast/wiki/06-%E2%80%90-SkyCast-%E2%80%94-Implementation-Notes)
 
 ---
 
@@ -72,4 +72,4 @@ A full-duplex connection carries pipeline events. Bidirectional, supports client
 
 ## Notes
 
-This ADR records a transport decision only. It does not constrain the agent pipeline design (ADR-0001) or the provider interface (ADR-0002), both of which sit behind the query handler regardless of how its output reaches the client. It does interact with the deployment ADR (ADR-0005): SSE's plain-HTTP nature is one reason standard hosting suffices.
+This ADR records a transport decision only. It does not constrain the agent pipeline design [(ADR-0001)](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls) or the provider interface [(ADR-0002)](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface), both of which sit behind the query handler regardless of how its output reaches the client. It does interact with the deployment ADR [(ADR-0005)](https://github.com/satsgun/Skycast/wiki/12-%E2%80%90-ADR%E2%80%900005:-Code%E2%80%90Gen-Fallback-Execution-Environment-(e2b)): SSE's plain-HTTP nature is one reason standard hosting suffices.
