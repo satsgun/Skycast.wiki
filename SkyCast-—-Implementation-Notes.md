@@ -82,3 +82,9 @@ Everything provider-specific lives inside `OpenMeteoProvider` and nowhere else:
 - **Provider differences never reach the model**, so prompt engineering isn't redone per provider.
 
 **Note:** a provider-agnostic interface is only as good as the canonical schema's coverage. A future provider offering something outside the schema (air quality, marine, pollen) requires extending the canonical model or that capability stays unreachable. V1  scope is current/hourly/daily + geocoding 
+
+### Locked decisions feeding the ADRs
+ 
+- **Several thin generic tools** rather than one fat parameterized tool — thinness is about how much each call decides, independent of provider.
+- **Code-gen as fallback** when tools can't express a query — generated code targets the *provider-agnostic interface* (operates over a normalized `Forecast`), not raw Open-Meteo URLs, keeping the escape hatch provider-agnostic and schema-consistent.
+     - Code-gen fallback execution in an e2b sandbox — the LLM writes Python against the provider-agnostic interface, executed in an isolated [e2b](https://e2b.dev/) sandbox rather than in-process, keeping untrusted generated code off the application runtime. Decision recorded; not implemented in v1 (see ADR-0005).
