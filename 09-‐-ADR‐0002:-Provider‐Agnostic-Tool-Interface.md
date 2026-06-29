@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-06-28
 - **Deciders:** Skycast architecture
-- **Related:** `skycast-implementation-notes.md` (Part 1), `skycast-functional-details.md` (§3 planning, §3a execution), `skycast-roadmap.md` (provider capabilities), ADR-0001, ADR-0005
+- **Related:** [skycast implementation notes](https://github.com/satsgun/Skycast/wiki/06-%E2%80%90-SkyCast-%E2%80%94-Implementation-Notes#part-1--provider-agnostic-tool-architecture), skycast functional details ([§3 planning](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#3-tool-planning--stage-2-plan), [§3a execution](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#3a-execution--stage-3-execute)), [skycast roadmap (provider capabilities)](https://github.com/satsgun/Skycast/wiki/07-%E2%80%90-Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)#provider-capabilities), [ADR-0001](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls), [ADR-0005](https://github.com/satsgun/Skycast/wiki/12-%E2%80%90-ADR%E2%80%900005:-Code%E2%80%90Gen-Fallback-Execution-Environment-(e2b))
 
 ---
 
@@ -60,4 +60,4 @@ The tool granularity is **several thin generic tools** rather than one fat param
 
 ## Notes
 
-This ADR is the architectural backbone the roadmap's entire provider-capabilities group depends on, and the substrate ADR-0005's code-gen fallback executes against.
+This ADR is the architectural backbone the [roadmap's entire provider-capabilities group](https://github.com/satsgun/Skycast/wiki/07-%E2%80%90-Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)#provider-capabilities) depends on, and the substrate [ADR-0005's](https://github.com/satsgun/Skycast/wiki/12-%E2%80%90-ADR%E2%80%900005:-Code%E2%80%90Gen-Fallback-Execution-Environment-(e2b)) code-gen fallback executes against.
