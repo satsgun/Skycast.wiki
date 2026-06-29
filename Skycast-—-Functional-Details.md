@@ -32,7 +32,6 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 - **Independent calls run in parallel.** Forecasts for two different cities in a comparison are planned as parallel calls, not sequential ones.
 - **Steps are skipped when not needed.** When the location is already coordinates or the default, the geocode step is omitted.
 
-> Implementation note: Stages 1 and 2 can be implemented as two separate LLM calls (cleaner to evaluate and debug each stage independently) or fused into a single call that emits the tool plan directly (lower latency, fewer tokens). This is an open architectural decision with a real tradeoff.
 
 ## 3a. Execution — Stage 3: Execute
 
