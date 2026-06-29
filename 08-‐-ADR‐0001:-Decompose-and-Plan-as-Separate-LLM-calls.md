@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-06-28
 - **Deciders:** Skycast architecture
-- **Related:** skycast functional details [§2 decomposition](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Functional-Details#2-query-understanding--stage-1-decomposition), [§3 planning](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Functional-Details#3-tool-planning--stage-2-plan), skycast roadmap [model routing](https://github.com/satsgun/Skycast/wiki/Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)#agent-layer), ADR-0002 (provider interface)
+- **Related:** skycast functional details [§2 decomposition](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Functional-Details#2-query-understanding--stage-1-decomposition), [§3 planning](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Functional-Details#3-tool-planning--stage-2-plan), skycast roadmap [model routing](https://github.com/satsgun/Skycast/wiki/Skycast-%E2%80%94-Roadmap-(post%E2%80%90v1)#agent-layer), [ADR-0002 (provider interface)](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface)
 ---
  
 ## Context
