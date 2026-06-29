@@ -1,4 +1,4 @@
-Capabilities deferred beyond v1, grouped so dependencies read in order. Items within a group generally build on the ones above them. Companion to `skycast-functional-details.md`, `skycast-implementation-notes.md`, and the ADR set.
+Capabilities deferred beyond v1, grouped so dependencies read in order. Items within a group generally build on the ones above them. Companion to [skycast functional details](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details), [skycast implementation notes](https://github.com/satsgun/Skycast/wiki/06-%E2%80%90-SkyCast-%E2%80%94-Implementation-Notes), and the ADR set.
 
 ---
  
