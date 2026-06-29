@@ -15,7 +15,7 @@ Running model-written code is a security decision, not a convenience one. The co
 
 ### Forces
 - Generated code must not run in the application's own process or host: a bug or injection could read environment secrets, exhaust resources, or make arbitrary network calls.
-- The backend (ADR-0004) is a stateless FastAPI service on Render; Render free web services have an ephemeral filesystem and are not a code-isolation sandbox.
+- The backend [(ADR-0004)](https://github.com/satsgun/Skycast/wiki/11-%E2%80%90-ADR%E2%80%900004:-Frontend-Backend-Split,-Stack,-and-Hosting) is a stateless FastAPI service on Render; Render free web services have an ephemeral filesystem and are not a code-isolation sandbox.
 - The fallback is a roadmap item, not v1 — so the decision should be recorded and designed for, but not built yet.
 
 ### Options considered
