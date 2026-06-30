@@ -32,13 +32,13 @@ The question is where the boundary between provider-neutral logic and provider-s
 - Provider condition codes are mapped to a **canonical condition enum** (`CLEAR`, `CLOUDY`, `RAIN`, `STORM`, …) that drives icon selection.
 - The `WeatherProvider` contract is the seam: `geocode()`, `fetch_forecast()`, and `capabilities()`. `OpenMeteoProvider` is the v1 implementation; all Open-Meteo specifics (URLs, variable-name mapping, WMO-code mapping, attribution, error-shape, request batching) live inside it and nowhere else.
 
-The tool granularity is **several thin generic tools** rather than one fat parameterized tool, and the code-gen fallback (ADR-0005) targets this interface — operating over a normalized `Forecast` — not the raw provider API.
+The tool granularity is **several thin generic tools** rather than one fat parameterized tool, and the code-gen fallback [(ADR-0005)](https://github.com/satsgun/Skycast/wiki/12-%E2%80%90-ADR%E2%80%900005:-Code%E2%80%90Gen-Fallback-Execution-Environment-(e2b)) targets this interface — operating over a normalized `Forecast` — not the raw provider API.
 
 ## Rationale
 
 - **The roadmap is the deciding force.** Failover, provider selection, and collation are only additive if the agent never sees provider differences. Option B makes adding a provider an exercise in implementing one class; Option A makes each a stack-wide refactor.
 - **Collation requires normalization to already exist.** Merging readings from two providers is only coherent if they share a schema — the canonical `WeatherReading` is the precondition for that roadmap item.
-- **`capabilities()` lets the planner reason about provider differences** rather than assuming uniformity, and enables provider selection (ADR-0001's decomposition output feeds this).
+- **`capabilities()` lets the planner reason about provider differences** rather than assuming uniformity, and enables provider selection ([ADR-0001's](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls) decomposition output feeds this).
 - **Testability.** An `InMemoryProvider` returning fixed `Forecast` objects exercises the entire decompose→plan→execute→render path with zero network — directly serving the evaluation-harness goal.
 - **Decoupled prompt engineering.** Because provider differences never reach the model, prompts are not redone per provider.
 
