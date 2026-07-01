@@ -12,7 +12,7 @@ Scope decisions for v1 are recorded inline; deferred capabilities are listed in 
 - Starter chips on the empty state are a fixed set that teaches the agent's capability range, including agentic prompts ("What should I wear today?"). Follow-up chips after each answer are generated from the current response rather than drawn from a fixed menu.
 - The text input stays active even when chips or options are presented (clarification, errors), so typing is always available as an override path.
 
-## 2. Query understanding — Stage 1: Decomposition
+## 2. Query understanding — Stage 1: Decompose
 
 The raw natural-language query is passed to the LLM, which produces a structured representation of *what weather information is required to answer it*. This data-needs spec is deliberately independent of any particular API, and captures:
 
