@@ -40,7 +40,7 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 - Results are collected and passed back to the LLM for the answer-first synthesis in [§4](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#4-response-composition).
 - A geocoding result with **multiple matches** triggers the clarification flow [(§5)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#5-clarification--disambiguation) rather than an automatic pick. **Zero matches** triggers the location-not-found error [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling).
 
-## 4. Response composition — Stage 3: Synthesize
+## 4. Response composition — Stage 4: Synthesize
 
 - **Answer-first synthesis.** A one-to-two-sentence conclusion that directly answers the asked question, leading with the decision or the exception — not a neutral data recital.
 - **Supporting forecast card** beneath the answer as auditable evidence: icon, temperature, feels-like, condition label, humidity, wind.
