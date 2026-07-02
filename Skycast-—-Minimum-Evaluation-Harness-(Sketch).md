@@ -1,18 +1,18 @@
 # Skycast — Minimum Evaluation Harness (Sketch)
 
-A design sketch for the smallest evaluation harness that would make Skycast's agent pipeline measurable and regression-safe. This is the artifact the ADRs repeatedly justify themselves against ("serves the evaluation-harness goal") but that doesn't exist yet. Scope here is **what to measure and the dataset shape** — implementation and all prompts are out of scope.
+A design sketch for the smallest evaluation harness that would make Skycast's agent pipeline measurable and regression-safe. This is the artifact the ADRs repeatedly justify themselves against ("serves the evaluation-harness goal") but that doesn't exist yet. Scope here is **what to measure and the dataset shape** — implementation and the actual prompts all come next and are out of scope for this sketch.
 
 ---
 
 ## The core idea
-
-Two of the decisions make this harness possible and cheap, and the harness is essentially the act of cashing them in:
-
-- **ADR-0001 (decompose and plan as separate LLM calls)** means the pipeline's intermediate artifacts — the data-needs spec, the plan — are *durable and independently inspectable*. Each stage can be scored in isolation against its own ground truth, and a failure can be localized to decompose vs. plan vs. compose. A fused pipeline could only be scored end-to-end, as a black box.
-- **ADR-0002 (`InMemoryProvider`)** replaces the live weather API with authored, fixed forecast data, so the one leg of the pipeline that *should* be deterministic actually is — no live API returning different numbers every hour, no network failures, and the freedom to construct adversarial conditions on demand.
-
-So the design principle is: **evaluate per stage, not just end-to-end**, and feed every stage from **one rich golden case** that records the expected *intermediate* artifacts, not just input→output. One curated example exercises all four stages because what each stage should have produced has been written down.
-
+ 
+Two decisions made elsewhere in the design turn out to make this harness possible and cheap:
+ 
+- **ADR-0001 (decompose and plan as separate LLM calls)** means the pipeline's intermediate artifacts — the data-needs spec, the plan — are durable and independently inspectable. Each stage can be scored in isolation against its own ground truth, and a failure can be localized to decompose vs. plan vs. compose. A fused pipeline could only be scored end-to-end, as a black box.
+- **ADR-0002 (`InMemoryProvider`)** replaces the live weather API with authored, fixed forecast data, so the one leg of the pipeline that should be deterministic actually is — no live API returning different numbers every hour, no network failures, and the freedom to construct adversarial conditions on demand.
+So the design principle is: evaluate per stage, not just end-to-end, and feed every stage from one rich golden case that records the expected intermediate artifacts, not just input→output. One curated example exercises all four stages because what each stage should have produced has been written down in advance.
+ 
+---
 ---
 
 ## What is real and what is mocked 
