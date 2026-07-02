@@ -50,7 +50,7 @@ Now `InMemoryProvider` enters. The plan's tool calls are dispatched, but the too
 **Stage 4 — Composition → REAL LLM call.**
  The mocked, known forecast from Stage 3 becomes the input and is used to make a third real model call (the synthesis prompt) to compose the answer, e.g. `"Yes — bring an umbrella; there's an 80% chance of rain this evening in London."` This is scored two ways: the **grounding check**, which works *because the fixture is known to say 80%* — the answer can be asserted to recommend an umbrella and not contradict the data; and optionally an **LLM-as-judge** call rates the answer-first quality.
 
-**Tally for one case:** three real LLM calls (Stages 1, 2, 4), one deterministic mocked-provider execution (Stage 3), scoring at each stage against fields authored in advance. The model is exercised for real at every probabilistic step; the mock only stands in for the weather API on the single leg that should be deterministic.
+**Tally for one case:** Three real LLM calls (Stages 1, 2, 4), and one deterministic mocked-provider execution (Stage 3), scoring at each stage against fields authored in advance. The model is exercised for real at every probabilistic step; the mock only stands in for the weather API on the single leg that should be deterministic.
 
 ---
 
