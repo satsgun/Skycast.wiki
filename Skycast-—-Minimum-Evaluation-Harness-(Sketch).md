@@ -142,9 +142,9 @@ One case feeds all four stages. The work is the *curation* — authoring the exp
 - Multi-day outlook ("this weekend")
 - Multi-location comparison ("warmer in X or Y?")
 - Time-window resolution stress cases ("this evening", "Tuesday morning")
-- Default-location (no city named → uses the §7 setting)
-- Ambiguous location (multi-match → clarification flow, §5)
-- Not-found location (zero-match → error, §6)
+- Default-location (no city named → uses the [§7](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#7-settings-v1-subset) setting)
+- Ambiguous location (multi-match → clarification flow, [(§5)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#5-clarification--disambiguation))
+- Not-found location (zero-match → error, [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling))
 - Code-gen-fallback class ("how many hours next week above 35°C with wind under 10 km/h") — even before the fallback is built, assert the planner *correctly routes to fallback* or returns an honest "can't answer," rather than fabricating
 
 **Size:** kept small and deliberately curated — roughly 20–40 cases across these categories beats hundreds of shallow ones. The categories matter more than the count.
@@ -207,8 +207,15 @@ _And once these ADRs have collided with what actually breaks in practice, there 
 
 ---
 
-## TBD
+## Next Steps
 
-Everything probabilistic about *how* the stages are prompted — the decomposition prompt, the planning prompt, the synthesis prompt, and the LLM-as-judge rubric — needs to be authored. This sketch defines the *targets* (what each stage must produce and how it's scored) and the *dataset shape*, not the prompts that hit them. The whole value of evaluating per stage is that it should clearly show which of the prompts to fix when a number moves.
+Everything probabilistic about *how* the stages are prompted — 
+* the decomposition prompt, 
+* the planning prompt, 
+* the synthesis prompt, and 
+* the LLM-as-judge rubric — needs to be authored. 
+
+
+This sketch only defines the *targets* (what each stage must produce and how it's scored) and the *dataset shape*, not the prompts that hit them. _The whole value of evaluating per stage: it should clearly show which one of the prompts needs fixing when a number moves_.
 
 ---
