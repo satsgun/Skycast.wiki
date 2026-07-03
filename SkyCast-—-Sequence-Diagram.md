@@ -1,3 +1,5 @@
+
+***
 Time-ordered sequence diagram tracing the query through every stage, showing the SSE events streaming back and marking where the off-path REST endpoints would fire.
 
 The trace:
