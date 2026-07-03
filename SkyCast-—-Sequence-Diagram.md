@@ -40,3 +40,11 @@ The bottom panel spells out the "why" — the design rationale for two requests 
 The resolution is that an ambiguous query emits a `clarification` event, closes the stream, and the user's tap starts a fresh `/query` carrying the resolved location. so the clarify/close/re-query loop is what keeps the backend stateless while still honoring ask-before-guessing.  
 
 
+
+Note about the `/geocode-select` endpoint in the Bottom Panel
+--
+
+
+[previous version](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e) used a Rest API endpoint called `/geocode-select` for disambiguation. After tracing out the actual data flow, this endpoint turned out to be redundant. The REST bridge is the '/geocode-select` endpoint
+
+
