@@ -13,4 +13,4 @@ The trace:
 The bottom panel makes the REST API calls visual and explicit: `/settings` holds the default location (unused here — a city was named), `/geocode-select` resolves ambiguity (unused — Hyderabad is one match), `/cached` serves the offline fallback (unused — the provider responded).
 
 
-<img width="2250" height="1200" alt="skycast-query-sequence" src="https://github.com/user-attachments/assets/499bf62c-b670-4aa0-a231-17e65e68ad7c" />
+<img width="2250" height="800" alt="skycast-query-sequence" src="https://github.com/user-attachments/assets/499bf62c-b670-4aa0-a231-17e65e68ad7c" />
