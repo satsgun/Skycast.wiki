@@ -15,7 +15,7 @@ The decision is not obvious because two functional requirements pull in differen
 
 1. **Most of the contract is request/response.** A user submits a query; eventually an answer card comes back. Settings reads/writes, geocoding clarification round-trips, and error responses are all naturally modeled as discrete request/response calls.
 
-2. **The thinking/tool-calling state is inherently progressive.** The UX (state inventory §9) specifies that while the agent works, the user sees steps appear incrementally: *understood → resolved locations → calling getForecast() → summarizing*. These steps become known one at a time over a multi-second window as the pipeline executes. This is a server-push pattern, not a request/response one.
+2. **The thinking/tool-calling state is inherently progressive.** The UX (state inventory [§9](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#9-state-inventory-v1)) specifies that while the agent works, the user sees steps appear incrementally: *understood → resolved locations → calling getForecast() → summarizing*. These steps become known one at a time over a multi-second window as the pipeline executes. This is a server-push pattern, not a request/response one.
 
 A pure request/response design would have to *fake* the progressive reveal — either by withholding all steps until the pipeline finishes (defeating the purpose of the thinking state, which exists to build trust during the wait) or by polling the backend repeatedly for status (wasteful and laggy). Neither honors the designed UX.
 
@@ -55,7 +55,7 @@ A full-duplex connection carries pipeline events. Bidirectional, supports client
 
 ### Positive
 - The thinking-state UX is honest: steps surface when the backend actually reaches them, preserving the trust-building purpose of the state.
-- SSE keeps the streaming path on plain HTTP, so it deploys cleanly on standard hosting (relevant to the deployment ADR) without WebSocket-aware infrastructure.
+- SSE keeps the streaming path on plain HTTP, so it deploys cleanly on standard hosting (relevant to the [deployment ADR](https://github.com/satsgun/Skycast/wiki/11-%E2%80%90-ADR%E2%80%900004:-Frontend-Backend-Split,-Stack,-and-Hosting)) without WebSocket-aware infrastructure.
 - Clear seam: the event schema (`step`/`answer`/`error`) becomes a small, testable contract between FE and BE, independent of the agent internals that produce the events.
 
 ### Negative / costs
@@ -65,7 +65,7 @@ A full-duplex connection carries pipeline events. Bidirectional, supports client
 
 ### Follow-ups
 - Define the SSE event schema explicitly (event types, payload shape for each) as the FE↔BE contract.
-- Decide terminal-error semantics on the stream: an `error` event vs. closing the stream with an HTTP error — the former composes better with the in-conversation error states (§6), since the error needs to render as an agent turn, not a transport failure.
+- Decide terminal-error semantics on the stream: an `error` event vs. closing the stream with an HTTP error — the former composes better with the in-conversation error states [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling), since the error needs to render as an agent turn, not a transport failure.
 - Revisit if a future feature requires client→server mid-stream messaging (e.g. user cancels an in-flight query): that would reopen the WebSocket comparison, though SSE-plus-a-side-channel-REST-call often suffices.
 
 ---
