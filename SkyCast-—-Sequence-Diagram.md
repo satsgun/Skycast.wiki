@@ -1,8 +1,12 @@
 
-***
+## The Sequence
+
+
+
 Time-ordered sequence diagram tracing the query through every stage, showing the SSE events streaming back and marking where the off-path REST endpoints would fire.
 
-The trace:
+The Trace
+--
 
 1. FE opens the SSE stream with the query + session context.
 1. Decompose (LLM) → the data-needs spec: `loc="Hyderabad"`, `gran=hourly`, `window≈13–15h`, `vars=[precip,temp,wind,cond]`, `intent=outdoor-decision`. First SSE step event streams back.
@@ -12,5 +16,23 @@ The trace:
 
 The bottom panel makes the REST API calls visual and explicit: `/settings` holds the default location (unused here — a city was named), `/geocode-select` resolves ambiguity (unused — Hyderabad is one match), `/cached` serves the offline fallback (unused — the provider responded).
 
+<img alt="skycast-query-sequence" src="https://github.com/user-attachments/assets/c8e8f432-14ef-41ae-aa98-2128fd64ed19" />
 
-<img width="2250" height="800" alt="skycast-query-sequence" src="https://github.com/user-attachments/assets/499bf62c-b670-4aa0-a231-17e65e68ad7c" />
+Disambiguation
+--
+
+**Request 1 — SSE** `/query` **(ambiguous), purple band**. Decompose extracts the spec (`loc="Springfield"`), plan+execute runs geocode, Open-Meteo returns 3 matches (IL, MO, MA). The branch note makes the key behavior explicit: `>1 match → DO NOT guess → emit clarification & stop`. The stream emits an SSE `clarification` event carrying the three candidates, then **closes** — with the note that, because the backend is stateless, the candidates are now held only by the FE.
+
+
+**Bridge — REST** `/geocode-select`, **blue band.** The user taps "Springfield, Illinois" (marked in the user-gap divider). The FE posts the choice to `/geocode-select`, which resolves it to coordinates and returns them — explicitly labeled "REST · no agent loop," since there's no pipeline to run for a lookup. The FE stores the resolved location in the 30-min session.
+
+
+**Request 2 — fresh SSE** `/query`, **green band**. A brand-new stream opens carrying the original intent **plus resolved coordinates**. The planner sees coords are already present and **skips the geocode step** — going straight to forecast → synthesize → answer. The geocode→forecast dependency is satisfied before the loop even starts.
+
+<img alt="skycast-query-sequence-ambiguous" src="https://github.com/user-attachments/assets/c38fff11-0df5-4bb8-8ffd-00ed05a3787a" />
+
+
+The bottom panel spells out the "why" — the design rationale for two requests rather than pausing one stream — which is the answer to the open question that the [ADR-0003 follow up flagged](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication#follow-ups): That's the "clarification semantics on the stream"  — the clarification is a terminal stream event, not an in-stream pause.  
+The `/geocode-select` disambiguation round-trip doesn't compose cleanly with a live SSE stream — the resolution is that an ambiguous query emits a `clarification` event, closes the stream, and the user's tap starts a fresh `/query` carrying the resolved location. so the clarify/close/re-query loop is what keeps the backend stateless while still honoring ask-before-guessing.  
+
+
