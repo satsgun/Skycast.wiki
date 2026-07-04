@@ -14,9 +14,9 @@ The Trace
 1. Execute → geocode first (1 match → coords, with the 0/>1 branch annotated), then forecast (with the provider-unreachable error branch annotated in red), each preceded by a step event. Provider seam normalizes WMO→enum.
 1. Synthesize (LLM) → answer-first text + card data, and the annotation makes it explicit: intent is read from the data-needs spec that's been carried since stage ①. Then the SSE `answer` event, stream close (backend retains nothing), FE renders and appends to the 30-min session.
 
-The bottom panel makes the REST API calls visual and explicit: `/settings` holds the default location (unused here — a city was named), `/cached` serves the offline fallback (unused — the provider responded).
 
-<img alt="skycast-query-sequence" src="https://github.com/user-attachments/assets/31015956-2f03-4eaf-9f4e-adbc86b98e25" />
+<img alt="skycast-query-sequence" src="https://github.com/user-attachments/assets/c89db9c8-c35f-4653-923e-97ddf80498b1" />
+
 
 Disambiguation
 --
@@ -24,12 +24,13 @@ Disambiguation
 **Request 1 — SSE** `/query` **(ambiguous), purple band**. Decompose extracts the spec (`loc="Springfield"`), plan+execute runs geocode, Open-Meteo returns 3 matches (IL, MO, MA). The branch note makes the key behavior explicit: `>1 match → DO NOT guess → emit clarification & stop`. The stream emits an SSE `clarification` event carrying the three candidates, then **closes** — with the note that, because the backend is stateless, the candidates are now held only by the FE.
 
 
-**USER TAP — client-side only · no REST call**, **blue band.** The user taps "Springfield, Illinois", FE reads that candidate's coordinates and triggers a fresh `/query`. The FE stores the resolved location in the 30-min session.
+**USER TAP — client-side only, no REST call**, **blue band.** The user taps "Springfield, Illinois", FE reads the candidate along with
+ coordinates and triggers a fresh `/query`. The FE stores the resolved location in the 30-min session.
 
 
 **Request 2 — fresh SSE** `/query`, **green band**. A brand-new stream opens carrying the original intent **plus resolved coordinates**. The planner sees coords are already present and **skips the geocode step** — going straight to forecast → synthesize → answer. The geocode→forecast dependency is satisfied before the loop even starts.
 
-<img alt="skycast-query-sequence-ambiguous" src="https://github.com/user-attachments/assets/1af089c7-7bb2-476b-93fd-9f615ea8ec82" />
+<img alt="skycast-query-sequence-ambiguous" src="https://github.com/user-attachments/assets/8e07f48d-d457-4fde-ab12-802ab8332724" />
 
 
 Resolution
