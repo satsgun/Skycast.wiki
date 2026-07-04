@@ -12,7 +12,7 @@ The Trace
 1. Decompose (LLM) → the data-needs spec: `loc="Hyderabad"`, `gran=hourly`, `window≈13–15h`, `vars=[precip,temp,wind,cond]`, `intent=outdoor-decision`. First SSE step event streams back.
 1. Plan (LLM) → the ordered two-call chain `geocode_location → get_forecast`, with the dependency noted. Second step event.
 1. Execute → geocode first (1 match → coords, with the 0/>1 branch annotated), then forecast (with the provider-unreachable error branch annotated in red), each preceded by a step event. Provider seam normalizes WMO→enum.
-1. Synthesize (LLM) → answer-first text + card data, and the annotation answers your question inline: intent is read from the data-needs spec that's been carried since stage ①. Then the SSE `answer` event, stream close (backend retains nothing), FE renders and appends to the 30-min session.
+1. Synthesize (LLM) → answer-first text + card data, and the annotation makes it explicit: intent is read from the data-needs spec that's been carried since stage ①. Then the SSE `answer` event, stream close (backend retains nothing), FE renders and appends to the 30-min session.
 
 The bottom panel makes the REST API calls visual and explicit: `/settings` holds the default location (unused here — a city was named), `/cached` serves the offline fallback (unused — the provider responded).
 
@@ -45,6 +45,6 @@ Note about the `/geocode-select` endpoint in the Bottom Panel
 --
 
 
-[previous version](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e) used a Rest API endpoint called `/geocode-select` for disambiguation. After tracing out the actual data flow, this endpoint turned out to be redundant. The REST bridge is the '/geocode-select` endpoint
+A [previous version](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e) used a Rest API endpoint called `/geocode-select` for disambiguation. After tracing out the actual data flow, this endpoint turned out to be redundant. In that [earlier version]((https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e)), the _REST bridge_ was the `/geocode-select` endpoint; the current design removes it — the tap starts a fresh `/query` in a new SSE connection, reusing the original intent with the user resolved location.
 
 
