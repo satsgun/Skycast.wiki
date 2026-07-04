@@ -30,14 +30,16 @@ Settings, geocoding, and other discrete operations stay REST. The query endpoint
 **Option C — WebSocket for the query path.**
 A full-duplex connection carries pipeline events. Bidirectional, supports client→server mid-stream messages.
 
+**Option D — SSE-only (single endpoint, no REST).**
+The query path streams over SSE, and every candidate REST operation is re-examined: settings live in browser storage and ride up as query context; disambiguation is a clarify-event that closes the stream followed by a fresh `/query`; the offline fallback is a browser-cached forecast. Nothing discrete remains for the backend to serve
+
 ---
 
 ## Decision
 
-**Adopt Option B: REST for discrete operations, plus SSE for the streaming query path.**
+**Adopt Option D: SSE-only.**
 
-- Discrete operations (`GET/PUT /settings`, geocoding disambiguation selection, cached-data retrieval) remain ordinary REST endpoints.
-- The primary query path is an SSE stream. The backend emits a typed sequence of events as the pipeline runs: one event per pipeline step for the thinking state, a terminal `answer` event carrying the composed response and forecast data, or a terminal `error` event for the failure states.
+- The backend exposes a single streaming `/query` endpoint and no REST. Settings (units, default location) live in browser storage and are sent up as query context; disambiguation is a `clarify` event closing the stream with a candidate tap opening a fresh `/query`; the offline fallback is a browser-cached last forecast.
 
 ---
 
@@ -47,8 +49,7 @@ A full-duplex connection carries pipeline events. Bidirectional, supports client
 
 **Why SSE over WebSocket (C).** The data flow during a query is overwhelmingly **one-directional**: server → client. The client sends one query to open the stream, then only listens. SSE fits this exactly and is markedly simpler than WebSocket: it runs over plain HTTP, reconnects automatically, needs no separate protocol upgrade or connection-lifecycle management, and is trivial to implement in FastAPI (an async generator) and consume in TypeScript (`EventSource`). WebSocket's full-duplex capability is unused capability here — it would add connection-management complexity and infrastructure considerations (proxies, load balancers, sticky sessions) to buy bidirectionality the query path doesn't need.
 
-**Why keep REST for everything else.** Settings and disambiguation are genuinely request/response; modeling them as streams would be needless ceremony. Mixing transports by fit — REST where discrete, SSE where progressive — keeps each interaction as simple as its nature allows. This is the separation-of-concerns principle applied at the transport layer.
-
+**Why SSE-only over SSE+REST.** Each candidate REST operation dissolved on inspection. Units are a pure presentation concern the backend never reads. Default location can be injected into query context by the FE. Disambiguation candidates already arrive with coordinates, so a tap needs no server round-trip. The offline cache doesn't survive Render's free-tier spin-down anyway, so it belongs in the browser. Collapsing to a single SSE endpoint is the strongest expression of the stateless-backend decision.
 ---
 
 ## Consequences
