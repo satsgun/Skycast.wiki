@@ -1,5 +1,5 @@
 <p align="center">
-<img alt="skycast-architecture" src="https://github.com/user-attachments/assets/d85d2f13-5249-411a-9c4a-6c10dcce3448" />
+<img alt="skycast-architecture" src="https://github.com/user-attachments/assets/4335ed27-e3cb-4471-bbbf-87daf77dde99" />
 </p>
 
 
