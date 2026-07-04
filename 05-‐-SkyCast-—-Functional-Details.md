@@ -32,15 +32,13 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 - **Independent calls run in parallel.** Forecasts for two different cities in a comparison are planned as parallel calls, not sequential ones.
 - **Steps are skipped when not needed.** When the location is already coordinates or the default, the geocode step is omitted.
 
-> Implementation note: Stages 1 and 2 can be implemented as two separate LLM calls (cleaner to evaluate and debug each stage independently) or fused into a single call that emits the tool plan directly (lower latency, fewer tokens). This is an open architectural decision with a real tradeoff.
-
-Resolved as two separate calls — see [ADR-0001](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls).
+> Implementation note: Stages 1 and 2 are implemented as two separate LLM calls rather than fused into one. Separation costs latency and tokens but enables per-stage model routing, independent evaluation, and provider selection — see [ADR-0001](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls).
 
 ## 3a. Execution — Stage 3: Execute
 
-- Planned calls run against the single weather provider, with the thinking-state UI streaming each step (understood → resolved locations → calling tool → summarize).
+- Planned calls run against the configured weather provider(Open-Meteo in v1, behind the provider agnostic seam  — see [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface), with the thinking-state UI streaming each step (understood → resolved locations → calling tool → summarize).
 - Results are collected and passed back to the LLM for the answer-first synthesis in [§4](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#4-response-composition).
-- A geocoding result with **multiple matches** triggers the clarification flow [(§5)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#5-clarification--disambiguation) rather than an automatic pick. **Zero matches** triggers the location-not-found error [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling).
+- A geocoding result with **multiple matches** does not auto-pick: the stream emits a clarification event carrying the candidates(each with coordinates) and closes. Resolution happens in the front end [(§5)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#5-clarification--disambiguation). **Zero matches** triggers the location-not-found error [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling).
 
 ## 4. Response composition — Stage 4: Synthesize
 
@@ -53,7 +51,7 @@ Resolved as two separate calls — see [ADR-0001](https://github.com/satsgun/Sky
 ## 5. Clarification & disambiguation
 
 - **Ask before guessing.** On an ambiguous location (multiple geocoding matches), the agent asks rather than silently defaulting to the largest match.
-- **One-tap resolution.** Each candidate is shown with [disambiguating](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#disambiguation) metadata (region, population) and [resolves](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#resolution) on a single tap; a typed override remains available.
+- **One-tap resolution.** Each candidate is shown with [disambiguating](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#disambiguation) metadata (region, population) and [resolves](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#resolution) on a single tap  — the backend stays stateless, and no dedicated resolution endpoint exists; a typed override remains available.
 
 ## 6. Error handling
 
