@@ -36,9 +36,9 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 
 ## 3a. Execution — Stage 3: Execute
 
-- Planned calls run against the configured weather provider(Open-Meteo in v1, behind the provider agnostic seam  — see [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface), with the thinking-state UI streaming each step (understood → resolved locations → calling tool → summarize).
+- Planned calls run against the configured weather provider (Open-Meteo in v1, behind the provider agnostic seam  — see [ADR-0002](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface)), with the thinking-state UI streaming each step (understood → resolved locations → calling tool → summarize).
 - Results are collected and passed back to the LLM for the answer-first synthesis in [§4](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#4-response-composition).
-- A geocoding result with **multiple matches** does not auto-pick: the stream emits a clarification event carrying the candidates(each with coordinates) and closes. Resolution happens in the front end [(§5)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#5-clarification--disambiguation). **Zero matches** triggers the location-not-found error [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling).
+- A geocoding result with **multiple matches** does not auto-pick: the stream emits a clarification event carrying the candidates (each with coordinates) and closes. Resolution happens in the front end [(§5)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#5-clarification--disambiguation). **Zero matches** triggers the location-not-found error [(§6)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#6-error-handling).
 
 ## 4. Response composition — Stage 4: Synthesize
 
