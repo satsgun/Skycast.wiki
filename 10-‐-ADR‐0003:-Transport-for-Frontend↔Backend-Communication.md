@@ -50,6 +50,8 @@ The query path streams over SSE, and every candidate REST operation is re-examin
 **Why SSE over WebSocket (C).** The data flow during a query is overwhelmingly **one-directional**: server → client. The client sends one query to open the stream, then only listens. SSE fits this exactly and is markedly simpler than WebSocket: it runs over plain HTTP, reconnects automatically, needs no separate protocol upgrade or connection-lifecycle management, and is trivial to implement in FastAPI (an async generator) and consume in TypeScript (`EventSource`). WebSocket's full-duplex capability is unused capability here — it would add connection-management complexity and infrastructure considerations (proxies, load balancers, sticky sessions) to buy bidirectionality the query path doesn't need.
 
 **Why SSE-only over SSE+REST.** Each candidate REST operation dissolved on inspection. Units are a pure presentation concern the backend never reads. Default location can be injected into query context by the FE. Disambiguation candidates already arrive with coordinates, so a tap needs no server round-trip. The offline cache doesn't survive Render's free-tier spin-down anyway, so it belongs in the browser. Collapsing to a single SSE endpoint is the strongest expression of the stateless-backend decision.
+
+
 ---
 
 ## Consequences
