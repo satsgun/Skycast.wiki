@@ -1,13 +1,13 @@
 <p align="center">
-<img alt="skycast-architecture" src="https://github.com/user-attachments/assets/ab1ec4a5-c493-487c-927b-9f51144e113d" />
+<img alt="skycast-architecture" src="https://github.com/user-attachments/assets/d85d2f13-5249-411a-9c4a-6c10dcce3448" />
 </p>
 
 
 <p align="center">
-<img alt="skycast-backend-architecture" src="https://github.com/user-attachments/assets/75119102-e94e-49bb-8141-865b395014ab" />
+<img alt="skycast-backend-architecture" src="https://github.com/user-attachments/assets/30ac2b3b-b31d-4580-a571-98f3c72b7aa6" />
 </p>
 
 
 <p align="center">
-<img alt="skycast-frontend-architecture" src="https://github.com/user-attachments/assets/29ab62bf-40a9-44d6-8bcb-9afed0de8845" />
+<img alt="skycast-frontend-architecture" src="https://github.com/user-attachments/assets/f3ca79d8-13eb-4af1-8cb2-87f47505eec8" />
 </p>
