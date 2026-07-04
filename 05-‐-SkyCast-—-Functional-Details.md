@@ -51,7 +51,7 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 ## 5. Clarification & disambiguation
 
 - **Ask before guessing.** On an ambiguous location (multiple geocoding matches), the agent asks rather than silently defaulting to the largest match.
-- **One-tap resolution.** Each candidate is shown with [disambiguating](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#disambiguation) metadata (region, population) and [resolves](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#resolution) on a single tap  — the backend stays stateless, and no dedicated resolution endpoint exists; a typed override remains available.
+- **One-tap resolution.** Each candidate is shown with [disambiguating](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#disambiguation) metadata (region, population) and [resolves](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#resolution) on a single tap that opens a fresh `/query` carrying the chosen coordinates and the original intent — the backend stays stateless, and no dedicated resolution endpoint exists; a typed override remains available.
 
 ## 6. Error handling
 
