@@ -62,9 +62,9 @@ The query path streams over SSE, and every candidate REST operation is re-examin
 - Clear seam: the event schema (`step`/`answer`/`error`) becomes a small, testable contract between FE and BE, independent of the agent internals that produce the events.
 
 ### Negative / costs
-- Two transport styles in one app — a small added surface. Mitigated by the clean split (only the query path streams).
 - SSE has practical limits worth noting: it is one-directional (acceptable here), and browsers cap concurrent SSE connections per origin (not a concern for this single-stream-at-a-time app).
 - The backend query handler must be structured to **emit events incrementally** rather than return once — i.e. the pipeline is written as a generator yielding progress, not a function returning a final value. This shapes how the agent execution loop is built and should be established early rather than retrofitted.
+- Browser-only settings mean that no cross-device sync (set units on laptop, not reflected on phone) — fine for v1 since there's no auth, but it's a tradeoff rather than a gap
 
 ### Follow-ups
 - Define the SSE event schema explicitly (event types, payload shape for each) as the FE↔BE contract.
