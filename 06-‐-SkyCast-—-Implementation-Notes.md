@@ -73,7 +73,8 @@ Everything provider-specific lives inside `OpenMeteoProvider` and nowhere else:
 
 ### What it costs and what it buys
  
-**Cost:** one layer of indirection and the discipline of designing a canonical schema up front.
+**Cost:** 
+- one layer of indirection and the discipline of designing a canonical schema up front.
  
 **Buys:**
 - Failover and multi-provider become **non-breaking additions** (the v1 roadmap item): adding a provider is implementing one class, not refactoring the agent.
