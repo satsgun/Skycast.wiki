@@ -3,17 +3,17 @@
 - **Status:** Accepted
 - **Date:** 2026-06-28
 - **Deciders:** Skycast architecture
-- **Related:** [ADR-0003 (REST + SSE transport)](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication), skycast functional details ([§7 settings](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#7-settings-v1-subset), [§8 session](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#8-session)), [skycast implementation notes](https://github.com/satsgun/Skycast/wiki/06-%E2%80%90-SkyCast-%E2%80%94-Implementation-Notes)
+- **Related:** [ADR-0003 (SSE only)](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication), skycast functional details ([§7 settings](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#7-settings-v1-subset), [§8 session](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#8-session)), [skycast implementation notes](https://github.com/satsgun/Skycast/wiki/06-%E2%80%90-SkyCast-%E2%80%94-Implementation-Notes)
 
 ---
 
 ## Context
 
-Skycast needs a client and a server. The client renders the conversational UI and its state inventory [(§9)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#9-state-inventory-v1); the server runs the agent pipeline and talks to the weather provider. This ADR records the stack, the split between client and server, and where each is hosted. Transport between them is decided separately in [ADR-0003 (REST + SSE)](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication).
+Skycast needs a client and a server. The client renders the conversational UI and its state inventory [(§9)](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#9-state-inventory-v1); the server runs the agent pipeline and talks to the weather provider. This ADR records the stack, the split between client and server, and where each is hosted. Transport between them is decided separately in [ADR-0003 (SSE only)](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication).
 
 ### Relevant prior decisions
 - **Session state lives in the frontend** (30-minute window, [§8](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details#8-session)). The backend is therefore **stateless** — each query carries its own conversation context up from the client. No server-side session store or database is required.
-- **Transport is REST + SSE** [ADR-0003](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication): discrete operations over REST, the streaming query path over Server-Sent Events.
+- **Transport is SSE only** [ADR-0003](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication): The streaming query path over Server-Sent Events, with no REST
 
 ### Options considered
 - **A — Single full-stack framework** (e.g. Next.js) serving both UI and backend logic.
@@ -26,7 +26,7 @@ Skycast needs a client and a server. The client renders the conversational UI an
 
 - **Frontend:** lightweight TypeScript, deployed to **Vercel**.
 - **Backend:** FastAPI (Python), deployed to **Render** as a web service.
-- **Transport:** REST + SSE per [ADR-0003](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication).
+- **Transport:** SSE only per [ADR-0003](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication).
 
 ## Rationale
 
