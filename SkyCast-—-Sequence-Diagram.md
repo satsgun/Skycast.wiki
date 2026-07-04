@@ -45,6 +45,6 @@ Note about the `/geocode-select` endpoint in the Bottom Panel
 --
 
 
-A [previous version](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e) used a Rest API endpoint called `/geocode-select` for disambiguation. After tracing out the actual data flow, this endpoint turned out to be redundant. In that [earlier version]((https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e)), the _REST bridge_ was the `/geocode-select` endpoint; the current design removes it — the tap starts a fresh `/query` in a new SSE connection, reusing the original intent with the user resolved location.
+A [previous version](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e) used a Rest API endpoint called `/geocode-select` for disambiguation. After tracing out the actual data flow, this endpoint turned out to be redundant. In that [earlier version](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram/92652f814079210898ea67732f469d444659329e), the _REST bridge_ was the `/geocode-select` endpoint; the current design removes it — the tap starts a fresh `/query` in a new SSE connection, reusing the original intent with the user resolved location.
 
 
