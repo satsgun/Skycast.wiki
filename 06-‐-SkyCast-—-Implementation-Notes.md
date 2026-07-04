@@ -1,10 +1,10 @@
 # Skycast — Implementation Notes
  
-Companion to [skycast functional details](https://github.com/satsgun/Skycast/wiki/Skycast-%E2%80%94-Functional-Details) and [skycast ux design](https://github.com/satsgun/Skycast/wiki/UX-Design). This document captures 
+Companion to [skycast functional details](https://github.com/satsgun/Skycast/wiki/05-%E2%80%90-SkyCast-%E2%80%94-Functional-Details) and [skycast ux design](https://github.com/satsgun/Skycast/wiki/03-%E2%80%90-SkyCast-%E2%80%94-UX-Design). This document captures 
 1. the provider-agnostic tool architecture and
-1. notes on the proposed implementation details
+1. a few notes on implementation
 
-## Part 1 — Provider-agnostic tool architecture
+## Provider-agnostic tool architecture
  
 ### Core idea
  
