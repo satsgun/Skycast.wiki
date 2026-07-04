@@ -34,6 +34,8 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 
 > Implementation note: Stages 1 and 2 can be implemented as two separate LLM calls (cleaner to evaluate and debug each stage independently) or fused into a single call that emits the tool plan directly (lower latency, fewer tokens). This is an open architectural decision with a real tradeoff.
 
+Resolved as two separate calls — see [ADR-0001](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls).
+
 ## 3a. Execution — Stage 3: Execute
 
 - Planned calls run against the single weather provider, with the thinking-state UI streaming each step (understood → resolved locations → calling tool → summarize).
@@ -51,7 +53,7 @@ The data-needs spec is translated into an ordered set of tool calls. Planning re
 ## 5. Clarification & disambiguation
 
 - **Ask before guessing.** On an ambiguous location (multiple geocoding matches), the agent asks rather than silently defaulting to the largest match.
-- **One-tap resolution.** Each candidate is shown with disambiguating metadata (region, population) and resolves on a single tap; a typed override remains available.
+- **One-tap resolution.** Each candidate is shown with [disambiguating](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#disambiguation) metadata (region, population) and [resolves](https://github.com/satsgun/Skycast/wiki/SkyCast-%E2%80%94-Sequence-Diagram#resolution) on a single tap; a typed override remains available.
 
 ## 6. Error handling
 
