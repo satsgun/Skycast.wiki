@@ -31,7 +31,7 @@ Settings, geocoding, and other discrete operations stay REST. The query endpoint
 A full-duplex connection carries pipeline events. Bidirectional, supports client→server mid-stream messages.
 
 **Option D — SSE-only (single endpoint, no REST).**
-The query path streams over SSE, and every candidate REST operation is re-examined: settings live in browser storage and ride up as query context; disambiguation is a clarify-event that closes the stream followed by a fresh `/query`; the offline fallback is a browser-cached forecast. Nothing discrete remains for the backend to serve
+The query path streams over SSE, and every candidate REST operation is redundant: settings live in browser storage and ride up as query context; disambiguation is a clarify-event that closes the stream followed by a fresh `/query`; the offline fallback is a browser-cached forecast. Nothing discrete remains for the backend to serve
 
 ---
 
