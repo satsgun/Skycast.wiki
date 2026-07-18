@@ -1,0 +1,6 @@
+1. [ADR 01](https://github.com/satsgun/Skycast/wiki/08-%E2%80%90-ADR%E2%80%900001:-Decompose-and-Plan-as-Separate-LLM-calls)
+1. [ADR 02](https://github.com/satsgun/Skycast/wiki/09-%E2%80%90-ADR%E2%80%900002:-Provider%E2%80%90Agnostic-Tool-Interface)
+1. [ADR 03](https://github.com/satsgun/Skycast/wiki/10-%E2%80%90-ADR%E2%80%900003:-Transport-for-Frontend%E2%86%94Backend-Communication)
+1. [ADR 04](https://github.com/satsgun/Skycast/wiki/11-%E2%80%90-ADR%E2%80%900004:-Frontend-Backend-Split,-Stack,-and-Hosting)
+1. [ADR 05](https://github.com/satsgun/Skycast/wiki/12-%E2%80%90-ADR%E2%80%900005:-Code%E2%80%90Gen-Fallback-Execution-Environment-(e2b))
+1. [ADR 06](https://github.com/satsgun/Skycast/wiki/13-%E2%80%90-ADR%E2%80%900006:-Relative-Time-Is-Resolved-After-Geocoding)
